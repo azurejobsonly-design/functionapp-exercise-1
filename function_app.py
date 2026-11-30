@@ -1,15 +1,9 @@
 import azure.functions as func
-
-app = func.FunctionApp()
-
-
-@app.route(route="square", methods=["GET"],auth_level=func.AuthLevel.ANONYMOUS)
-def square(req: func.HttpRequest) -> func.HttpResponse:
-    raw_number = req.params.get("number")
-
-    if raw_number:
-        num = int(raw_number)
-        result = num**2
-        return func.HttpResponse(f"{result}", status_code=200)
-    if raw_number is None:
-        return func.HttpResponse("Please provide a number parameter.", status_code=400)
+app= func.FunctionApp()
+@app.route(route="tasks/{task_id:int}", auth_level=func.AuthLevel.ANONYMOUS, methods=["GET", "DELETE"])
+def task_handler(req: func.HttpRequest, task_id: int) -> func.HttpResponse:
+    task_ID = req.route_params.get("task_id")
+    if req.method == "GET":
+        return func.HttpResponse(f"GET request received for task ID: {task_ID}", status_code=200)
+    elif req.method == "DELETE":
+        return func.HttpResponse(f"DELETE request received for task ID: {task_ID}", status_code=200)
