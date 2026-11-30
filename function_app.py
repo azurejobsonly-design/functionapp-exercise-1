@@ -3,7 +3,7 @@ import azure.functions as func
 app = func.FunctionApp()
 
 
-@app.route(route="square", methods=["GET"])
+@app.route(route="square", methods=["GET"],auth_level=func.AuthLevel.ANONYMOUS)
 def square(req: func.HttpRequest) -> func.HttpResponse:
     raw_number = req.params.get("number")
 
