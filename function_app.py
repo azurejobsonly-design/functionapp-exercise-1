@@ -8,12 +8,8 @@ def square(req: func.HttpRequest) -> func.HttpResponse:
     raw_number = req.params.get("number")
 
     if raw_number:
-    try:
         num = int(raw_number)
-    except ValueError:
-        return func.HttpResponse(
-            "Pass a valid integer ?number=...", status_code=400
-        )
-
-    result = num**2
-    return func.HttpResponse(f"{result}", status_code=200)
+        result = num**2
+        return func.HttpResponse(f"{result}", status_code=200)
+    if raw_number is None:
+        return func.HttpResponse("Please provide a number parameter.", status_code=400)
