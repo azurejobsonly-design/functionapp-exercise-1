@@ -7,11 +7,7 @@ app = func.FunctionApp()
 def square(req: func.HttpRequest) -> func.HttpResponse:
     raw_number = req.params.get("number")
 
-    if raw_number is None:
-        return func.HttpResponse(
-            "Pass a valid integer ?number=...", status_code=400
-        )
-
+    if raw_number:
     try:
         num = int(raw_number)
     except ValueError:
