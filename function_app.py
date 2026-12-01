@@ -4,7 +4,7 @@ app = func.FunctionApp()
 
 
 @app.route(
-    route="order", auth_level=func.AuthLevel.FUNCTION, methods=["POST"]
+    route="order", auth_level=func.AuthLevel.FUNCTION, methods=["GET"]
 )
 def order_handler(req: func.HttpRequest) -> func.HttpResponse:
     if req.method != "POST":
