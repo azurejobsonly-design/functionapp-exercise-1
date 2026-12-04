@@ -14,7 +14,7 @@ def hello(req: func.HttpRequest) -> func.HttpResponse:
         return func.HttpResponse("Hello, World!")
 
 
-@app.timer_trigger(schedule="0 */1 * * * *", run_on_startup=False, arg_name="my_timer")
+@app.timer_trigger(schedule="%TIMER_SCHEDULE%", run_on_startup=False, arg_name="my_timer")
 def my_timer(my_timer: func.TimerRequest) -> None:
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     if my_timer.past_due:
